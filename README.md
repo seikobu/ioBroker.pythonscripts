@@ -2,7 +2,7 @@
 
 A small, local script manager for Python inside ioBroker Admin. It provides a Python code editor, per-script configuration, start/stop/restart controls and an output console. It does **not** implement an ioBroker Python language runtime or package manager.
 
-**Development preview (0.1.0)** – not yet submitted to the ioBroker repositories. Test on a non-production instance first.
+**Initial release (0.1.0).** Successfully tested by the maintainer on a local ioBroker installation. This is an early release intended for community testing; it is not yet a Stable repository release.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ A small, local script manager for Python inside ioBroker Admin. It provides a Py
 
 ## Installation
 
-Once this project is available on GitHub, install from the ioBroker host:
+Install the current development release from GitHub on the ioBroker host (or use Admin’s custom URL installation):
 
 ```sh
 iobroker url https://github.com/seikobu/ioBroker.pythonscripts
@@ -80,12 +80,18 @@ npm run build
 npm pack
 ```
 
-The browser bundle is checked in so installation from GitHub does not depend on building the frontend on the ioBroker host. The tests use real Python processes and check persistence, masking, output, duplicate-run prevention, error reporting, graceful shutdown, and forced termination. The CI workflow runs these tests and validates package contents. Live ioBroker Admin integration still needs validation.
+The browser bundle is checked in so installation from GitHub does not depend on building the frontend on the ioBroker host. The tests use real Python processes and check persistence, masking, output, duplicate-run prevention, error reporting, graceful shutdown, and forced termination. The maintainer has also successfully tested the adapter on a local ioBroker Admin installation. The CI workflow runs the Python process tests, validates the package and exercises startup against a real js-controller.
 
 ## Changelog
 
 ### 0.1.0
-- Initial development preview: script storage/editor, interpreter override, environment variables, process controls, optional autostart, and output console.
+- Initial release (tested on a local ioBroker installation): script storage/editor, interpreter override, environment variables, process controls, optional autostart, and output console.
+
+## Links
+
+- [ioBroker](https://www.iobroker.net/)
+- [Python](https://www.python.org/)
+- [Issues and feedback](https://github.com/seikobu/ioBroker.pythonscripts/issues)
 
 ## License
 

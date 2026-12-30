@@ -48,16 +48,18 @@
       }
     ],
     "connectionType": "local",
-    "dataSource": "none",
+    "dataSource": "push",
     "news": {
       "0.1.0": {
-        "en": "Initial development release",
-        "de": "Erste Entwicklungsversion"
+        "en": "Initial release: manage Python scripts in Admin.",
+        "de": "Erste Version: Python-Skripte im Admin verwalten."
       }
     },
     "dataFolder": "pythonscripts.%INSTANCE%",
     "stopTimeout": 12000,
-    "stopBeforeUpdate": true
+    "stopBeforeUpdate": true,
+    "author": "seikobu",
+    "extIcon": "https://raw.githubusercontent.com/seikobu/ioBroker.pythonscripts/main/admin/pythonscripts.svg"
   },
   "native": {
     "defaultInterpreter": "python3"
