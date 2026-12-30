@@ -1,0 +1,47 @@
+{
+  "name": "iobroker.pythonscripts",
+  "version": "0.1.0",
+  "description": "Edit and run existing Python scripts inside ioBroker Admin",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "seikobu",
+  "keywords": [
+    "iobroker",
+    "adapter",
+    "python",
+    "scripts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seikobu/ioBroker.pythonscripts.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "main.js",
+    "lib/",
+    "admin/",
+    "io-package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.6.0"
+  },
+  "devDependencies": {
+    "@iobroker/socket-client": "^5.7.0",
+    "codemirror": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "esbuild": "^0.25.0",
+    "@codemirror/view": "^6.44.5",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/state": "^6.7.6"
+  }
+}

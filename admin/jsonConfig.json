@@ -1,0 +1,7 @@
+{
+  "type":"panel",
+  "items":{
+    "defaultInterpreter":{"type":"text","label":{"en":"Default Python executable","de":"Standard-Python-Programm"},"help":{"en":"Use python3 from PATH or an absolute path, e.g. /opt/venvs/bot/bin/python3. Individual scripts can override it.","de":"python3 aus PATH oder absoluter Pfad, z. B. /opt/venvs/bot/bin/python3. Pro Skript überschreibbar."},"xs":12,"sm":8},
+    "notice":{"type":"staticText","text":{"en":"Python, virtual environments and packages must be installed and maintained manually via SSH. This adapter does not install or manage them.","de":"Python, virtuelle Umgebungen und Pakete müssen manuell per SSH installiert und gepflegt werden. Dieser Adapter verwaltet sie nicht."},"xs":12}
+  }
+}

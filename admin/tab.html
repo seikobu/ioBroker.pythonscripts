@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Scripts</title>
+  <link rel="stylesheet" href="tab.css">
+  <script src="../../lib/js/socket.io.js"></script>
+  <script defer src="tab.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="pythonscripts.svg" alt="" width="34" height="34"><h1>Python Scripts</h1></div>
+    <div class="connection"><label for="instance">Instance</label><select id="instance" disabled></select><span id="connection" role="status">Connecting…</span></div>
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <main>
+    <aside class="sidebar">
+      <div class="sidebar-head"><h2>Scripts</h2><button id="new" class="primary" disabled>+ New</button></div>
+      <input id="filter" type="search" aria-label="Filter scripts" placeholder="Find a script…">
+      <div id="list" aria-label="Saved scripts"></div>
+      <div class="side-foot" id="count"></div>
+    </aside>
+    <section class="workspace">
+      <div id="empty" class="empty"><img src="pythonscripts.svg" alt="" width="62" height="62"><h2>Select or create a script</h2><p>Python and its packages are installed separately via SSH.</p></div>
+      <section id="detail" hidden>
+        <div class="script-head">
+          <div class="script-title"><input id="name" aria-label="Script name" placeholder="Script name"><span id="status" class="status">Stopped</span><span id="dirty"></span></div>
+          <div class="actions">
+            <button id="save" class="primary">Save</button>
+            <button id="start" class="success">▶ Start</button>
+            <button id="stop">■ Stop</button>
+            <button id="restart">↻ Restart</button>
+            <button id="delete" class="danger">Delete</button>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Script views">
+          <button data-tab="code" aria-selected="true">Code</button>
+          <button data-tab="settings" aria-selected="false">Settings &amp; environment</button>
+        </nav>
+        <div id="code" class="editor-pane"><div id="editor"></div><div class="editor-footer"><span>Python · UTF-8</span><span>Ctrl/Cmd + S to save</span></div></div>
+        <div id="settings" class="settings-pane" hidden>
+          <h2>Execution</h2>
+          <label for="interpreter">Python executable</label>
+          <input id="interpreter" placeholder="Use adapter default">
+          <p class="hint" id="defaultInterpreter"></p>
+          <label class="check"><input type="checkbox" id="autostart"> Start automatically when this adapter starts</label>
+          <p class="hint">Changes to execution settings take effect the next time the script runs.</p>
+          <h2>Environment variables</h2>
+          <p class="hint">Read values in Python with <code>os.environ["VARIABLE_NAME"]</code>. Stored secret values are never sent back to this editor. Leave a saved value untouched to retain it.</p>
+          <div id="env"></div>
+          <button id="add-env">+ Add variable</button>
+          <p class="hint">Manage Python, virtual environments and packages through SSH; this adapter never installs them.</p>
+        </div>
+        <section class="console"><div class="console-head"><h2>Output</h2><span id="processInfo"></span><button id="clear">Clear view</button><label class="check"><input id="follow" type="checkbox" checked> Follow</label></div><pre id="logs" aria-label="Script output"></pre></section>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

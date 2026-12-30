@@ -1,0 +1,67 @@
+{
+  "common": {
+    "name": "pythonscripts",
+    "version": "0.1.0",
+    "titleLang": {
+      "en": "Python Scripts",
+      "de": "Python-Skripte"
+    },
+    "desc": {
+      "en": "Store, edit and run Python scripts. Install Python and packages separately via SSH.",
+      "de": "Python-Skripte speichern, bearbeiten und ausführen. Python und Pakete separat per SSH installieren."
+    },
+    "authors": [
+      "seikobu"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "mode": "daemon",
+    "type": "logic",
+    "icon": "pythonscripts.svg",
+    "enabled": true,
+    "messagebox": true,
+    "onlyWWW": false,
+    "compact": false,
+    "adminUI": {
+      "config": "json",
+      "tab": "html"
+    },
+    "adminTab": {
+      "name": {
+        "en": "Python Scripts",
+        "de": "Python-Skripte"
+      },
+      "singleton": true,
+      "supportsLoadingMessage": true
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.0.0"
+      }
+    ],
+    "connectionType": "local",
+    "dataSource": "none",
+    "news": {
+      "0.1.0": {
+        "en": "Initial development release",
+        "de": "Erste Entwicklungsversion"
+      }
+    },
+    "dataFolder": "pythonscripts.%INSTANCE%",
+    "stopTimeout": 12000,
+    "stopBeforeUpdate": true
+  },
+  "native": {
+    "defaultInterpreter": "python3"
+  },
+  "objects": [],
+  "instanceObjects": []
+}
