@@ -33,4 +33,12 @@ jobs:
           python-version: '3.x'
       - run: npm ci
       - run: npm run build
+      # The testing harness only runs explicit controller setup when it detects
+      # an existing installation. Bootstrap one on fresh CI runners, where
+      # controller postinstall may not create iobroker.json automatically.
+      - name: Prepare ioBroker controller for integration tests
+        run: |
+          test_dir="$(node -p "require('node:path').join(require('node:os').tmpdir(), 'test-iobroker.pythonscripts')")"
+          mkdir -p "$test_dir/iobroker-data"
+          npm install --prefix "$test_dir" --no-save --omit=dev iobroker.js-controller@8.0.2
       - run: npm run test:integration
