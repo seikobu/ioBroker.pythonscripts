@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "Standaard Python-uitvoerbaar bestand",
+  "defaultInterpreterHelp": "Gebruik python3 uit PATH of een absoluut pad, zoals /opt/venvs/bot/bin/python3. Per script aanpasbaar.",
+  "pythonManagementNotice": "Python, virtuele omgevingen en pakketten moeten handmatig via SSH worden geïnstalleerd en onderhouden. Deze adapter beheert ze niet."
+}

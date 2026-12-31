@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "Standard-Python-Programm",
+  "defaultInterpreterHelp": "python3 aus PATH oder absoluter Pfad, z. B. /opt/venvs/bot/bin/python3. Pro Skript überschreibbar.",
+  "pythonManagementNotice": "Python, virtuelle Umgebungen und Pakete müssen manuell per SSH installiert und gepflegt werden. Dieser Adapter verwaltet sie nicht."
+}

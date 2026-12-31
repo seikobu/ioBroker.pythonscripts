@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "默认 Python 可执行文件",
+  "defaultInterpreterHelp": "使用 PATH 中的 python3 或绝对路径，例如 /opt/venvs/bot/bin/python3。每个脚本均可单独设置。",
+  "pythonManagementNotice": "必须通过 SSH 手动安装和维护 Python、虚拟环境和软件包。本适配器不负责安装或管理它们。"
+}

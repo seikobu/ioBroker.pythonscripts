@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "Default Python executable",
+  "defaultInterpreterHelp": "Use python3 from PATH or an absolute path, e.g. /opt/venvs/bot/bin/python3. Individual scripts can override it.",
+  "pythonManagementNotice": "Python, virtual environments and packages must be installed and maintained manually via SSH. This adapter does not install or manage them."
+}

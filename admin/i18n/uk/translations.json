@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "Типовий виконуваний файл Python",
+  "defaultInterpreterHelp": "Використовуйте python3 з PATH або абсолютний шлях, наприклад /opt/venvs/bot/bin/python3. Можна змінити для кожного скрипту.",
+  "pythonManagementNotice": "Python, віртуальні середовища й пакети потрібно встановлювати та підтримувати вручну через SSH. Адаптер не керує ними."
+}

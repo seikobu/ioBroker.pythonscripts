@@ -3,32 +3,8 @@
   "items": {
     "defaultInterpreter": {
       "type": "text",
-      "label": {
-        "en": "Default Python executable",
-        "de": "Standard-Python-Programm",
-        "ru": "Исполняемый файл Python по умолчанию",
-        "pt": "Executável Python predefinido",
-        "nl": "Standaard Python-uitvoerbaar bestand",
-        "fr": "Exécutable Python par défaut",
-        "it": "Eseguibile Python predefinito",
-        "es": "Ejecutable de Python predeterminado",
-        "pl": "Domyślny plik wykonywalny Python",
-        "uk": "Типовий виконуваний файл Python",
-        "zh-cn": "默认 Python 可执行文件"
-      },
-      "help": {
-        "en": "Use python3 from PATH or an absolute path, e.g. /opt/venvs/bot/bin/python3. Individual scripts can override it.",
-        "de": "python3 aus PATH oder absoluter Pfad, z. B. /opt/venvs/bot/bin/python3. Pro Skript überschreibbar.",
-        "ru": "Используйте python3 из PATH или абсолютный путь, например /opt/venvs/bot/bin/python3. Можно переопределить для каждого скрипта.",
-        "pt": "Use python3 do PATH ou um caminho absoluto, por exemplo /opt/venvs/bot/bin/python3. Pode ser alterado por script.",
-        "nl": "Gebruik python3 uit PATH of een absoluut pad, zoals /opt/venvs/bot/bin/python3. Per script aanpasbaar.",
-        "fr": "Utilisez python3 du PATH ou un chemin absolu, par ex. /opt/venvs/bot/bin/python3. Modifiable pour chaque script.",
-        "it": "Usa python3 dal PATH o un percorso assoluto, ad es. /opt/venvs/bot/bin/python3. Modificabile per ogni script.",
-        "es": "Usa python3 del PATH o una ruta absoluta, por ejemplo /opt/venvs/bot/bin/python3. Se puede cambiar por script.",
-        "pl": "Użyj python3 z PATH lub ścieżki bezwzględnej, np. /opt/venvs/bot/bin/python3. Można zmienić dla każdego skryptu.",
-        "uk": "Використовуйте python3 з PATH або абсолютний шлях, наприклад /opt/venvs/bot/bin/python3. Можна змінити для кожного скрипту.",
-        "zh-cn": "使用 PATH 中的 python3 或绝对路径，例如 /opt/venvs/bot/bin/python3。每个脚本均可单独设置。"
-      },
+      "label": "defaultInterpreterLabel",
+      "help": "defaultInterpreterHelp",
       "xs": 12,
       "sm": 12,
       "md": 8,
@@ -37,19 +13,7 @@
     },
     "notice": {
       "type": "staticText",
-      "text": {
-        "en": "Python, virtual environments and packages must be installed and maintained manually via SSH. This adapter does not install or manage them.",
-        "de": "Python, virtuelle Umgebungen und Pakete müssen manuell per SSH installiert und gepflegt werden. Dieser Adapter verwaltet sie nicht.",
-        "ru": "Python, виртуальные окружения и пакеты необходимо устанавливать и обслуживать вручную через SSH. Адаптер не устанавливает и не управляет ими.",
-        "pt": "Python, ambientes virtuais e pacotes devem ser instalados e mantidos manualmente via SSH. Este adaptador não os instala nem gere.",
-        "nl": "Python, virtuele omgevingen en pakketten moeten handmatig via SSH worden geïnstalleerd en onderhouden. Deze adapter beheert ze niet.",
-        "fr": "Python, les environnements virtuels et les paquets doivent être installés et maintenus manuellement via SSH. Cet adaptateur ne les gère pas.",
-        "it": "Python, gli ambienti virtuali e i pacchetti devono essere installati e gestiti manualmente tramite SSH. Questo adattatore non li gestisce.",
-        "es": "Python, los entornos virtuales y los paquetes deben instalarse y mantenerse manualmente mediante SSH. Este adaptador no los gestiona.",
-        "pl": "Python, środowiska wirtualne i pakiety należy instalować i utrzymywać ręcznie przez SSH. Ten adapter nimi nie zarządza.",
-        "uk": "Python, віртуальні середовища й пакети потрібно встановлювати та підтримувати вручну через SSH. Адаптер не керує ними.",
-        "zh-cn": "必须通过 SSH 手动安装和维护 Python、虚拟环境和软件包。本适配器不负责安装或管理它们。"
-      },
+      "text": "pythonManagementNotice",
       "xs": 12,
       "sm": 12,
       "md": 12,

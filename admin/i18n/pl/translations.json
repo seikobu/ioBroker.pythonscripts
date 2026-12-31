@@ -1,0 +1,5 @@
+{
+  "defaultInterpreterLabel": "Domyślny plik wykonywalny Python",
+  "defaultInterpreterHelp": "Użyj python3 z PATH lub ścieżki bezwzględnej, np. /opt/venvs/bot/bin/python3. Można zmienić dla każdego skryptu.",
+  "pythonManagementNotice": "Python, środowiska wirtualne i pakiety należy instalować i utrzymywać ręcznie przez SSH. Ten adapter nimi nie zarządza."
+}
