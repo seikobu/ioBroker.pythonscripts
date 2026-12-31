@@ -60,7 +60,7 @@
     "@tsconfig/node22": "^22.0.8",
     "@types/node": "^22.20.8",
     "codemirror": "^6.0.2",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "typescript": "~5.9.3"
   },
   "homepage": "https://github.com/seikobu/ioBroker.pythonscripts",
