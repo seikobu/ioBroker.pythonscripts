@@ -2,27 +2,20 @@
 
 A small, local script manager for Python inside ioBroker Admin. It provides a Python code editor, per-script configuration, start/stop/restart controls and an output console. It does **not** implement an ioBroker Python language runtime or package manager.
 
-**Initial release (0.1.0).** Successfully tested by the maintainer on a local ioBroker installation. This is an early release intended for community testing; it is not yet a Stable repository release.
+**Early release.** Version 0.1.0 was successfully tested by the maintainer on a local ioBroker installation. This adapter is intended for community testing; it is not yet a Stable repository release.
 
 ## Requirements
 
-- ioBroker js-controller 6 or later, Admin 7 or later, Node.js 20 or later.
+- ioBroker js-controller 6.0.11 or later, Admin 7.6.20 or later, Node.js 22 or later.
 - Linux host recommended. POSIX process-group cleanup is supported; Windows only stops the main process.
 - Python 3 installed on the actual ioBroker host (or inside its container).
 - **Python, pip packages and virtual environments must be installed and maintained manually via SSH.** This adapter never installs Python, runs pip, discovers installations, or modifies a virtual environment.
 
 ## Installation
 
-Install the current development release from GitHub on the ioBroker host (or use Admin’s custom URL installation):
+Once the adapter is accepted into the ioBroker Beta repository, select **Beta** in Admin's repository settings, search for **Python Scripts** in Adapters, and add an instance. The adapter is currently awaiting repository approval.
 
-```sh
-iobroker url https://github.com/seikobu/ioBroker.pythonscripts
-iobroker add pythonscripts
-```
-
-Alternatively use Admin's installation from a URL and paste the repository URL, then create an instance if one was not created automatically. Enable the Python Scripts tab in Admin's navigation if it is hidden. The tab communicates through ioBroker Admin's existing authenticated socket; there is no separate HTTP port.
-
-For a locally built package, copy the `.tgz` onto the ioBroker host and use `iobroker url /absolute/path/to/iobroker.pythonscripts-0.1.0.tgz` (or install using the normal ioBroker local package workflow), then add an instance. Do not install into a global Node installation.
+Enable the Python Scripts tab in Admin's navigation if it is hidden. The tab communicates through ioBroker Admin's existing authenticated socket; there is no separate HTTP port.
 
 ## Usage
 
@@ -69,7 +62,7 @@ This adapter intentionally executes administrator-provided Python code with **th
 - Ordinary child processes in a POSIX process group are terminated on stop or normal adapter shutdown. Processes that detach themselves, or survive abrupt adapter/host failure, may require cleanup via SSH. Do not use this as a service supervisor for external daemons.
 - Python scripts do not automatically gain the JavaScript adapter's getState/setState APIs; use an appropriate ioBroker integration separately, if needed.
 - No pip, package manager, Python installer, or SSH terminal is provided.
-- The initial release is English-language UI with English/German metadata and instance settings.
+- The initial release is English-language editor UI with translated adapter metadata and English/German instance settings.
 
 ## Development
 
@@ -80,12 +73,18 @@ npm run build
 npm pack
 ```
 
-The browser bundle is checked in so installation from GitHub does not depend on building the frontend on the ioBroker host. The tests use real Python processes and check persistence, masking, output, duplicate-run prevention, error reporting, graceful shutdown, and forced termination. The maintainer has also successfully tested the adapter on a local ioBroker Admin installation. The CI workflow runs the Python process tests, validates the package and exercises startup against a real js-controller.
+The browser bundle is included in the published package, so users do not need to build the frontend on the ioBroker host. The tests use real Python processes and check persistence, masking, output, duplicate-run prevention, error reporting, graceful shutdown, and forced termination. The maintainer has also successfully tested the adapter on a local ioBroker Admin installation. The CI workflow runs the Python process tests, validates the package and exercises startup against a real js-controller.
 
 ## Changelog
 
+### 0.1.1
+- Align package metadata, translations, runtime requirements and CI with ioBroker repository requirements.
+- Improve narrow Admin layouts and clean up timers without changing the script storage or execution model.
+
 ### 0.1.0
 - Initial release (tested on a local ioBroker installation): script storage/editor, interpreter override, environment variables, process controls, optional autostart, and output console.
+
+[Older changelog entries](CHANGELOG_OLD.md)
 
 ## Links
 
@@ -94,5 +93,7 @@ The browser bundle is checked in so installation from GitHub does not depend on 
 - [Issues and feedback](https://github.com/seikobu/ioBroker.pythonscripts/issues)
 
 ## License
+
+Copyright (c) 2026 seikobu <blockusbockus@gmail.com>
 
 MIT. See [LICENSE](LICENSE).

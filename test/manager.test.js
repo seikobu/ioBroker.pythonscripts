@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { Manager, executable } = require('../lib/manager');
 const { execFileSync } = require('node:child_process');
-const python = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding:'utf8' }).trim();
+const python = execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', 'import sys; print(sys.executable)'], { encoding:'utf8' }).trim();
 
 const wait = async (fn, limit=7000) => {
     const start = Date.now();
@@ -17,7 +17,7 @@ const wait = async (fn, limit=7000) => {
 };
 async function setup(t, config = {}) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'python-scripts-'));
-    const opts = {directory, encrypt: value => Buffer.from(value).toString('base64'), decrypt: value => Buffer.from(value,'base64').toString(), ...config};
+    const opts = {directory, defaultInterpreter: python, encrypt: value => Buffer.from(value).toString('base64'), decrypt: value => Buffer.from(value,'base64').toString(), ...config};
     const m = new Manager(opts);
     await m.init();
     t.after(async () => { await m.shutdown(); await fs.rm(directory,{recursive:true,force:true}); });
@@ -49,11 +49,11 @@ test('runs Python with environment and redacts secret in both streams', async t 
     assert.ok(!JSON.stringify(m.logs(script.id)).includes('test-private-token'));
 });
 test('fails on invalid interpreter and reports nonzero exit', async t => {
-    const {m} = await setup(t);
-    const bad = await m.command('save',draft({interpreter:'/does/not/exist/python3'}));
+    const {m,directory} = await setup(t);
+    const bad = await m.command('save',draft({interpreter:path.join(directory, 'missing-python')}));
     await assert.rejects(m.command('start',{id:bad.id}),/ENOENT/);
     assert.equal(m.status(bad.id).state,'failed');
-    const updated = await m.command('save',{...bad,source:'raise RuntimeError("test failure")',interpreter:'python3',env:[]});
+    const updated = await m.command('save',{...bad,source:'raise RuntimeError("test failure")',interpreter:python,env:[]});
     await m.command('start',{id:updated.id});
     await wait(()=>m.status(updated.id).endedAt);
     assert.equal(m.status(updated.id).exitCode,1);
@@ -72,7 +72,7 @@ test('prevents duplicate start, restarts, stops and deletes', async t => {
     await m.command('delete',{id:script.id});
     assert.equal(m.list().length,0);
 });
-test('forces termination when Python ignores SIGTERM', async t => {
+test('forces termination when Python ignores SIGTERM', {skip: process.platform === 'win32'}, async t => {
     const {m} = await setup(t);
     const script = await m.command('save',draft({source:'import signal,time\nsignal.signal(signal.SIGTERM,signal.SIG_IGN)\nprint("ready")\nwhile True: time.sleep(0.1)'}));
     await m.command('start',{id:script.id});

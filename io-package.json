@@ -1,17 +1,35 @@
 {
   "common": {
     "name": "pythonscripts",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "titleLang": {
       "en": "Python Scripts",
-      "de": "Python-Skripte"
+      "de": "Python-Skripte",
+      "ru": "Скрипты Python",
+      "pt": "Scripts Python",
+      "nl": "Python-scripts",
+      "fr": "Scripts Python",
+      "it": "Script Python",
+      "es": "Scripts de Python",
+      "pl": "Skrypty Python",
+      "uk": "Скрипти Python",
+      "zh-cn": "Python 脚本"
     },
     "desc": {
       "en": "Store, edit and run Python scripts. Install Python and packages separately via SSH.",
-      "de": "Python-Skripte speichern, bearbeiten und ausführen. Python und Pakete separat per SSH installieren."
+      "de": "Python-Skripte speichern, bearbeiten und ausführen. Python und Pakete separat per SSH installieren.",
+      "ru": "Хранение, редактирование и запуск скриптов Python. Python и пакеты устанавливаются отдельно через SSH.",
+      "pt": "Armazene, edite e execute scripts Python. Instale o Python e os pacotes separadamente via SSH.",
+      "nl": "Python-scripts opslaan, bewerken en uitvoeren. Installeer Python en pakketten afzonderlijk via SSH.",
+      "fr": "Stockez, modifiez et exécutez des scripts Python. Installez Python et les paquets séparément via SSH.",
+      "it": "Salva, modifica ed esegui script Python. Installa Python e i pacchetti separatamente tramite SSH.",
+      "es": "Almacena, edita y ejecuta scripts de Python. Instala Python y los paquetes por separado mediante SSH.",
+      "pl": "Przechowuj, edytuj i uruchamiaj skrypty Python. Zainstaluj Python i pakiety osobno przez SSH.",
+      "uk": "Зберігайте, редагуйте та запускайте скрипти Python. Встановлюйте Python і пакети окремо через SSH.",
+      "zh-cn": "存储、编辑和运行 Python 脚本。通过 SSH 单独安装 Python 和软件包。"
     },
     "authors": [
-      "seikobu"
+      "seikobu <blockusbockus@gmail.com>"
     ],
     "licenseInformation": {
       "type": "free",
@@ -32,34 +50,72 @@
     "adminTab": {
       "name": {
         "en": "Python Scripts",
-        "de": "Python-Skripte"
+        "de": "Python-Skripte",
+        "ru": "Скрипты Python",
+        "pt": "Scripts Python",
+        "nl": "Python-scripts",
+        "fr": "Scripts Python",
+        "it": "Script Python",
+        "es": "Scripts de Python",
+        "pl": "Skrypty Python",
+        "uk": "Скрипти Python",
+        "zh-cn": "Python 脚本"
       },
       "singleton": true,
       "supportsLoadingMessage": true
     },
     "dependencies": [
       {
-        "js-controller": ">=6.0.0"
+        "js-controller": ">=6.0.11"
       }
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.0.0"
+        "admin": ">=7.6.20"
       }
     ],
     "connectionType": "local",
     "dataSource": "push",
     "news": {
+      "0.1.1": {
+        "en": "Repository compliance, updated testing and responsive configuration.",
+        "de": "Repository-Konformität, aktualisierte Tests und responsive Konfiguration.",
+        "ru": "Соответствие требованиям репозитория, обновлённые тесты и адаптивная конфигурация.",
+        "pt": "Conformidade com o repositório, testes atualizados e configuração responsiva.",
+        "nl": "Repositoryvereisten, bijgewerkte tests en responsieve configuratie.",
+        "fr": "Conformité au dépôt, tests actualisés et configuration adaptative.",
+        "it": "Conformità al repository, test aggiornati e configurazione responsiva.",
+        "es": "Cumplimiento de los requisitos del repositorio, pruebas actualizadas y configuración adaptable.",
+        "pl": "Zgodność z wymaganiami repozytorium, zaktualizowane testy i responsywna konfiguracja.",
+        "uk": "Відповідність вимогам репозиторію, оновлені тести й адаптивна конфігурація.",
+        "zh-cn": "符合仓库要求，更新测试并改进响应式配置。"
+      },
       "0.1.0": {
         "en": "Initial release: manage Python scripts in Admin.",
-        "de": "Erste Version: Python-Skripte im Admin verwalten."
+        "de": "Erste Version: Python-Skripte im Admin verwalten.",
+        "ru": "Первый выпуск: управление скриптами Python в Admin.",
+        "pt": "Versão inicial: gestão de scripts Python no Admin.",
+        "nl": "Eerste versie: Python-scripts beheren in Admin.",
+        "fr": "Première version : gestion des scripts Python dans Admin.",
+        "it": "Prima versione: gestione degli script Python in Admin.",
+        "es": "Versión inicial: gestión de scripts de Python en Admin.",
+        "pl": "Pierwsze wydanie: zarządzanie skryptami Python w Admin.",
+        "uk": "Перший випуск: керування скриптами Python в Admin.",
+        "zh-cn": "初始版本：在 Admin 中管理 Python 脚本。"
       }
     },
     "dataFolder": "pythonscripts.%INSTANCE%",
     "stopTimeout": 12000,
     "stopBeforeUpdate": true,
-    "author": "seikobu",
-    "extIcon": "https://raw.githubusercontent.com/seikobu/ioBroker.pythonscripts/main/admin/pythonscripts.svg"
+    "extIcon": "https://raw.githubusercontent.com/seikobu/ioBroker.pythonscripts/main/admin/pythonscripts.svg",
+    "tier": 3,
+    "keywords": [
+      "python",
+      "scripts",
+      "automation",
+      "logic"
+    ],
+    "readme": "https://github.com/seikobu/ioBroker.pythonscripts/blob/main/README.md"
   },
   "native": {
     "defaultInterpreter": "python3"
